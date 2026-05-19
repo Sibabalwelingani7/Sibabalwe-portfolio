@@ -8,6 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <!-- Google Font: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -229,10 +230,10 @@
             box-shadow: 0 8px 16px rgba(0,0,0,0.2);
         }
         .slider-button.prev {
-            left: -25px; /* Adjusted position */
+            left: -3rem; /* Adjust this value down (e.g., -1.5rem or -2rem) to bring them even tighter to the card */
         }
         .slider-button.next {
-            right: -25px; /* Adjusted position */
+            right: -3rem;
         }
         .slider-dots {
             display: flex;
@@ -240,6 +241,7 @@
             margin-top: 2rem;
             gap: 0.5rem;
         }
+       
         .dot {
             width: 12px; /* Increased size */
             height: 12px; /* Increased size */
@@ -267,109 +269,108 @@
             color: white;
         }
         
-        .project-card-new {
-            background-color: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            transition: transform 0.3s, box-shadow 0.3s;
-            display: none; /* Hide by default */
-        }
-        .project-card-new.show {
-            display: block; /* Show when active */
-        }
-        .project-card-new:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
-        }
-        
-        .project-image-container {
-            position: relative;
-            overflow: hidden;
-        }
-        .project-image-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.3s ease-in-out;
-        }
-        .project-card-new:hover .project-image {
-            transform: scale(1.1);
-        }
+        /* Disable the hover overlay and style the footer links instead */
+.project-overlay {
+    display: none; /* Removes the hover effect entirely */
+}
+/* Card Container */
+.project-card-new {
+    display: none; /* Controlled by filter JS */
+    flex-direction: column;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    height: 100%;
+    border: 1px solid #f0f0f0;
+    transition: transform 0.3s ease;
+}
 
-        /* NEW STYLES FOR BUTTON OVERLAY */
-        .project-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 1rem;
-            /* Semi-transparent pink overlay */
-            background-color: rgba(255, 192, 203, 0.85); 
-            
-            /* Initial state: Hidden and moved down */
-            opacity: 0;
-            transition: opacity 0.4s ease-out, transform 0.4s ease-out;
-            transform: translateY(100%); 
-        }
+.project-card-new.show {
+    display: flex;
+}
 
-        .project-image-container:hover .project-overlay {
-            /* Hover state: Visible and centered */
-            opacity: 1;
-            transform: translateY(0); 
-        }
-        
-        .tag-pill {
-            display: inline-block;
-            background-color: #fce7f3; /* Lighter pinkish-purple */
-            color: #be185d; /* Darker pinkish-purple */
-            font-size: 0.75rem;
-            font-weight: 500;
-            padding: 0.25rem 0.75rem;
-            border-radius: 9999px;
-            margin-right: 0.5rem;
-            margin-bottom: 0.5rem;
-        }
-        
-        /* Updated project-cta-button styling for the overlay */
-        .project-cta-button {
-            transition: all 0.3s ease-in-out;
-            padding: 0.75rem 1.5rem; /* Make buttons larger for visibility */
-            border-radius: 9999px;
-            font-weight: 600;
-            text-align: center;
-            min-width: 120px;
-        }
+/* The Solid Pink Top Section */
+.project-header-pink {
+    background-color: #ffc0cb; 
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
 
-        .project-cta-button.live-demo-btn {
-             background-color: #ffc0cb;
-             color: #333; /* Changed text color to dark for contrast on light pink */
-        }
-        .project-cta-button.live-demo-btn:hover {
-            background-color: #fff;
-            color: #e995a6;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px var(--shadow-color);
-        }
-        .project-cta-button.github-btn {
-             background-color: #333;
-             color: white;
-        }
-        .project-cta-button.github-btn:hover {
-            background-color: #1a1a1a;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px var(--shadow-color);
-        }
+.project-header-pink h2 {
+    color: white;
+    font-size: 2rem;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: -0.5px;
+}
 
-        /* NEW: Underline on hover for nav links */
-        .nav-link:hover {
-            text-decoration: underline;
-            text-underline-offset: 4px;
-        }
+/* Content Area */
+.project-body {
+    padding: 1.5rem;
+    text-align: left;
+    flex-grow: 1;
+}
+
+.project-body h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 0.75rem;
+}
+
+.project-body p {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+/* Tech Stack Line */
+.tech-stack-text {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #444;
+    margin-top: 1rem;
+    border-top: 1px solid #fafafa;
+    padding-top: 0.5rem;
+}
+
+/* Bottom Action Buttons */
+.project-footer {
+    padding: 0 1.5rem 1.5rem;
+    display: flex;
+    gap: 12px;
+}
+
+.project-link {
+    flex: 1;
+    text-align: center;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.link-demo {
+    background-color: #ffc0cb;
+    color: white;
+}
+
+.link-github {
+    background-color: #333;
+    color: white;
+}
+
+.project-link:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
     </style>
 </head>
 <body class="selection:bg-pink-300 selection:text-white">
@@ -384,12 +385,14 @@
             <div class="flex items-center space-x-4">
                 <a href="#" class="text-2xl font-bold text-pink-500">Siba</a>
                 
-                <!-- Download CV button (works with PDF/Word/Text files) -->
-                <a href="./CV.html" download="Sibabalwe-Lingani-CV.html"
-                    class="text-sm font-semibold text-gray-700 hover:text-pink-500 transition-colors flex items-center space-x-1 nav-link">
-                    <i class="fas fa-download text-sm"></i>
-                    <span>Download CV</span>
-                </a>
+                <!-- Download CV button (links to Google Drive) -->
+<a href="https://drive.google.com/file/d/1T4NlvQVV41t7VN67GAd_W3pJElc439Pk/view?usp=sharing" 
+   target="_blank" 
+   rel="noopener noreferrer"
+   class="text-sm font-semibold text-gray-700 hover:text-pink-500 transition-colors flex items-center space-x-1 nav-link">
+    <i class="fas fa-download text-sm"></i>
+    <span>Download CV</span>
+</a>
             </div>
             
             <div class="hidden md:flex space-x-8 text-gray-700">
@@ -451,14 +454,23 @@
         </section>
 
         <!-- About Me Section -->
-        <section id="about" class="py-20 bg-gray-50">
-            <div class="max-w-4xl mx-auto text-center scroll-fade-in">
-                <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-6">About Me</h2>
-                <p class="text-lg text-gray-600 leading-relaxed">
-                    Hello there! I'm Sibabalwe, a full-stack developer with a love for clean code and elegant design. From crafting delightful front-end interfaces with <strong>React</strong> to building robust back-end systems with <strong>Node.js</strong> and <strong>Express</strong>, I enjoy bringing ideas to life from start to finish. My journey in tech is fueled by curiosity and a passion for solving problems with creative solutions. When I'm not coding, you can find me practicing my artistry, enjoying a good book or exploring new coffee shops!
-                </p>
-            </div>
-        </section>
+<section id="about" class="py-20 bg-gray-50">
+    <div class="max-w-4xl mx-auto text-center scroll-fade-in">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-6">About Me</h2>
+
+        <p class="text-lg text-gray-600 leading-relaxed mb-4">
+            Hi, I'm Sibabalwe, a junior full-stack developer passionate about building modern web and mobile applications that solve real-world problems.
+        </p>
+
+        <p class="text-lg text-gray-600 leading-relaxed mb-4">
+            I work with <strong>JavaScript</strong>, <strong>Node.js</strong>, <strong>Vue.js</strong>, <strong>Python</strong>, <strong>PHP</strong>, and <strong>SQL</strong> to create responsive frontends, scalable backend systems, REST APIs, and data-driven applications. My experience includes building real-time dashboards, location-based platforms, and Python-powered web scraping systems for price comparison apps.
+        </p>
+
+        <p class="text-lg text-gray-600 leading-relaxed">
+            I’m passionate about software engineering, mobile app development, and continuously learning new technologies to build impactful digital solutions. Outside of coding, I enjoy reading, creative design, exploring new coffee spots, and expanding my knowledge within the tech industry.
+        </p>
+    </div>
+</section>
 
         
         <!-- Skills Section -->
@@ -466,10 +478,38 @@
             <div class="max-w-4xl mx-auto text-center scroll-fade-in">
                 <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-12">My Skillset</h2>
                 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-8">
-                    <!-- Updated Skill Items based on your list -->
+                    
+                    <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
+                        <i class="fab fa-react text-4xl text-cyan-500 mb-4"></i>
+                        <h3 class="text-lg font-semibold text-gray-700">React.js</h3>
+                    </div>
                     <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
                         <i class="fab fa-python text-4xl text-blue-500 mb-4"></i>
                         <h3 class="text-lg font-semibold text-gray-700">Python</h3>
+                    </div>
+                    <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
+                        <i class="fab fa-vuejs text-4xl text-green-600 mb-4"></i>
+                        <h3 class="text-lg font-semibold text-gray-700">Vue.js Cli</h3>
+                    </div>
+                    <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
+                        <i class="fab fa-js-square text-4xl text-yellow-500 mb-4"></i>
+                        <h3 class="text-lg font-semibold text-gray-700">JavaScript</h3>
+                    </div>
+                    <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
+                        <i class="fas fa-code text-4xl text-blue-600 mb-4"></i>
+                        <h3 class="text-lg font-semibold text-gray-700">TypeScript</h3>
+                    </div>
+                    <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
+                        <i class="fas fa-desktop text-4xl text-indigo-500 mb-4"></i>
+                        <h3 class="text-lg font-semibold text-gray-700">Responsive Design</h3>
+                    </div>
+                    <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
+                        <i class="fas fa-wind text-4xl text-cyan-500 mb-4"></i>
+                        <h3 class="text-lg font-semibold text-gray-700">Tailwind</h3>
+                    </div>
+                    <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
+                        <i class="fab fa-bootstrap text-4xl text-purple-800 mb-4"></i>
+                        <h3 class="text-lg font-semibold text-gray-700">Bootstrap</h3>
                     </div>
                     <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
                         <i class="fab fa-html5 text-4xl text-orange-500 mb-4"></i>
@@ -480,28 +520,28 @@
                         <h3 class="text-lg font-semibold text-gray-700">CSS3</h3>
                     </div>
                     <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
-                        <i class="fab fa-js-square text-4xl text-yellow-500 mb-4"></i>
-                        <h3 class="text-lg font-semibold text-gray-700">JavaScript</h3>
+                        <i class="fab fa-dev text-4xl text-blue-700 mb-4"></i>
+                        <h3 class="text-lg font-semibold text-gray-700">Flutter</h3>
+                    </div>
+                    <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
+                        <i class="fas fa-mobile-alt text-4xl text-purple-500 mb-4"></i>
+                        <h3 class="text-lg font-semibold text-gray-700">Mobile Integration</h3>
                     </div>
                     <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
                         <i class="fab fa-node-js text-4xl text-green-500 mb-4"></i>
                         <h3 class="text-lg font-semibold text-gray-700">Node.js</h3>
                     </div>
                     <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
+                        <i class="fas fa-route text-4xl text-gray-700 mb-4"></i>
+                        <h3 class="text-lg font-semibold text-gray-700">Express.js</h3>
+                    </div>
+                    <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
                         <i class="fab fa-php text-4xl text-purple-600 mb-4"></i>
                         <h3 class="text-lg font-semibold text-gray-700">PHP</h3>
                     </div>
                     <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
-                        <i class="fab fa-vuejs text-4xl text-green-600 mb-4"></i>
-                        <h3 class="text-lg font-semibold text-gray-700">Vue.js Cli</h3>
-                    </div>
-                    <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
-                        <i class="fab fa-react text-4xl text-cyan-500 mb-4"></i>
-                        <h3 class="text-lg font-semibold text-gray-700">React.js</h3>
-                    </div>
-                    <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
-                        <i class="fab fa-github text-4xl text-gray-800 mb-4"></i>
-                        <h3 class="text-lg font-semibold text-gray-700">Git/GitHub</h3>
+                        <i class="fas fa-database text-4xl text-blue-600 mb-4"></i>
+                        <h3 class="text-lg font-semibold text-gray-700">PostgreSQL</h3>
                     </div>
                     <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
                         <i class="fas fa-database text-4xl text-gray-500 mb-4"></i>
@@ -512,356 +552,272 @@
                         <h3 class="text-lg font-semibold text-gray-700">Firebase</h3>
                     </div>
                     <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
-                        <i class="fas fa-wind text-4xl text-cyan-500 mb-4"></i>
-                        <h3 class="text-lg font-semibold text-gray-700">Tailwind</h3>
-                    </div>
-                    <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
-                        <i class="fab fa-bootstrap text-4xl text-purple-800 mb-4"></i>
-                        <h3 class="text-lg font-semibold text-gray-700">Bootstrap</h3>
-                    </div>
-                    <!-- <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
-                        <i class="fas fa-cogs text-4xl text-gray-600 mb-4"></i>
-                        <h3 class="text-lg font-semibold text-gray-700">C++</h3>
-                    </div> -->
-                    <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
-                        <i class="fab fa-dev text-4xl text-blue-700 mb-4"></i>
-                        <h3 class="text-lg font-semibold text-gray-700">Flutter</h3>
-                    </div>
-                    <!-- <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
-                        <i class="fab fa-wordpress text-4xl text-blue-500 mb-4"></i>
-                        <h3 class="text-lg font-semibold text-gray-700">Wordpress</h3>
-                    </div> -->
-                    <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
                         <i class="fas fa-server text-4xl text-blue-800 mb-4"></i>
                         <h3 class="text-lg font-semibold text-gray-700">Oracle Apex</h3>
+                    </div>
+                    <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
+                        <i class="fas fa-network-wired text-4xl text-emerald-500 mb-4"></i>
+                        <h3 class="text-lg font-semibold text-gray-700">RESTful APIs</h3>
+                    </div>
+                    <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
+                        <i class="fas fa-plug text-4xl text-teal-500 mb-4"></i>
+                        <h3 class="text-lg font-semibold text-gray-700">API Integration</h3>
+                    </div>
+                    <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
+                        <i class="fas fa-key text-4xl text-amber-500 mb-4"></i>
+                        <h3 class="text-lg font-semibold text-gray-700">JWT Authentication</h3>
+                    </div>
+                    <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
+                        <i class="fas fa-map-location-dot text-4xl text-green-600 mb-4"></i>
+                        <h3 class="text-lg font-semibold text-gray-700">Leaflet.js</h3>
+                    </div>
+                    <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
+                        <i class="fas fa-cloud-upload-alt text-4xl text-violet-600 mb-4"></i>
+                        <h3 class="text-lg font-semibold text-gray-700">Deployment</h3>
+                    </div>
+                    <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
+                        <i class="fas fa-paper-plane text-4xl text-red-500 mb-4"></i>
+                        <h3 class="text-lg font-semibold text-gray-700">Formspree</h3>
+                    </div>
+                    <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
+                        <i class="fab fa-github text-4xl text-gray-800 mb-4"></i>
+                        <h3 class="text-lg font-semibold text-gray-700">Git/GitHub</h3>
                     </div>
                     <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
                         <i class="fab fa-figma text-4xl text-pink-500 mb-4"></i>
                         <h3 class="text-lg font-semibold text-gray-700">Figma</h3>
                     </div>
+                    <div class="skill-item bg-white p-6 rounded-xl shadow-lg border border-pink-200">
+                        <i class="fas fa-palette text-4xl text-teal-400 mb-4"></i>
+                        <h3 class="text-lg font-semibold text-gray-700">Canva</h3>
+                    </div>
+
                 </div>
             </div>
         </section>
-
 
         <!-- Projects Section -->
-        <section id="projects" class="py-20">
-            <div class="max-w-6xl mx-auto scroll-fade-in text-center">
-                <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-2">My Projects</h2>
-                <p class="text-lg text-gray-600 mb-8">Some of my recent work</p>
-                
-                <!-- Filter Buttons -->
-                <div class="flex flex-wrap justify-center space-x-2 sm:space-x-4 mb-12">
-                    <button class="filter-button bg-gray-200 text-gray-800 px-6 py-2 rounded-full font-medium transition-colors hover:bg-gray-300 active" data-filter="all">All</button>
-                    <button class="filter-button bg-gray-200 text-gray-800 px-6 py-2 rounded-full font-medium transition-colors hover:bg-gray-300" data-filter="frontend">Frontend</button>
-                    <!-- <button class="filter-button bg-gray-200 text-gray-800 px-6 py-2 rounded-full font-medium transition-colors hover:bg-gray-300" data-filter="backend">Backend</button> -->
-                    <button class="filter-button bg-gray-200 text-gray-800 px-6 py-2 rounded-full font-medium transition-colors hover:bg-gray-300" data-filter="fullstack">Full Stack</button>
-                </div>
-                
-                <!-- Project Grid -->
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10" id="project-grid">
-                    
-                    <!-- Project Card 1 (Full Stack) -->
-                    <div class="project-card-new fullstack" data-project-title="Escrow Platform" data-project-description="A secure escrow service platform that facilitates safe transactions between buyers and sellers.">
-                        <div class="project-image-container h-48">
-                            <img src="https://placehold.co/600x400/ffc0cb/ffffff?text=Escrow+Platform" alt="Escrow Platform Screenshot" class="project-image">
-                            <!-- NEW: Button Overlay -->
-                            <div class="project-overlay">
-                                <!-- <a href="https://circuit-central-ecommerce-website.vercel.app/" target="_blank" class="text-sm py-2 px-6 rounded-full transition-colors project-cta-button live-demo-btn">
-                                    <i class="fas fa-external-link-alt mr-1"></i> Live Demo
-                                </a> -->
-                                <a href="https://github.com/Urswin-Faro/Escrow.git" target="_blank" class="text-sm py-2 px-6 rounded-full transition-colors project-cta-button github-btn">
-                                    <i class="fab fa-github mr-1"></i> GitHub
-                                </a>
-                            </div>
-                        </div>
-                        <div class="p-6 text-left">
-                            <h3 class="text-xl font-bold text-gray-800 mb-2">Escrow Platform</h3>
-                            <p class="text-gray-600 mb-4">
-                                A secure escrow service platform that facilitates safe transactions between buyers and sellers.
-                            </p>
-                            <div class="flex flex-wrap items-center mb-4">
-                                <span class="tag-pill">React</span>
-                                <span class="tag-pill">Node.js</span>
-                                <span class="tag-pill">PostgreSQL</span>
-                                <span class="tag-pill">PayFast</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Project Card 2 (Full Stack) -->
-                    <div class="project-card-new fullstack" data-project-title="Attendance Tracker" data-project-description="A location-based service finder that helps users quickly locate nearby essential infrastructures such as hospitals, clinics, and other key facilities using an interactive map.">
-                        <div class="project-image-container h-48">
-                            <img src="https://placehold.co/600x400/ffc0cb/ffffff?text=Attendance+Tracker" alt="Attendance Tracker Screenshot" class="project-image">
-                            <!-- NEW: Button Overlay -->
-                            <div class="project-overlay">
-                                <a href="https://atracker.lcstudio-incubate.co.za/" target="_blank" class="text-sm py-2 px-6 rounded-full transition-colors project-cta-button live-demo-btn">
-                                    <i class="fas fa-external-link-alt mr-1"></i> Live Demo
-                                </a>
-                                <a href="https://github.com/mikaeel203/xneelo-iliso.git" target="_blank" class="text-sm py-2 px-6 rounded-full transition-colors project-cta-button github-btn">
-                                    <i class="fab fa-github mr-1"></i> GitHub
-                                </a>
-                            </div>
-                        </div>
-                        <div class="p-6 text-left">
-                            <h3 class="text-xl font-bold text-gray-800 mb-2">Attendance Tracker</h3>
-                            <p class="text-gray-600 mb-4">
-                                A location-based service finder that helps users quickly locate nearby essential infrastructures such as hospitals, clinics, and other key facilities using an interactive map.
-                            </p>
-                            <div class="flex flex-wrap items-center mb-4">
-                                <span class="tag-pill">html</span>
-                                <span class="tag-pill">css</span>
-                                <span class="tag-pill">PHP</span>
-                                <span class="tag-pill">MySQL</span>
-                            </div>
-                        </div>
-                    </div>
+<section id="projects" class="py-20">
+    <div class="max-w-6xl mx-auto scroll-fade-in text-center">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-2">My Projects</h2>
+        <p class="text-lg text-gray-600 mb-8">Some of my recent work</p>
+        
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap justify-center space-x-2 sm:space-x-4 mb-12">
+            <button class="filter-button bg-gray-200 text-gray-800 px-6 py-2 rounded-full font-medium active" data-filter="all">All</button>
+            <button class="filter-button bg-gray-200 text-gray-800 px-6 py-2 rounded-full font-medium" data-filter="frontend">Frontend</button>
+            <button class="filter-button bg-gray-200 text-gray-800 px-6 py-2 rounded-full font-medium" data-filter="fullstack">Full Stack</button>
+        </div>
+        
+        <!-- Project Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10" id="project-grid">
 
-                    <!-- Project Card 3 (Full Stack) -->
-                    <div class="project-card-new fullstack" data-project-title="Service Finder" data-project-description="A location-based service finder that helps users quickly locate nearby essential infrastructures such as hospitals, clinics, and other key facilities using an interactive map.">
-                        <div class="project-image-container h-48">
-                            <img src="https://placehold.co/600x400/ffc0cb/ffffff?text=Service+Finder" alt="Service Finder Screenshot" class="project-image">
-                            <!-- NEW: Button Overlay -->
-                            <div class="project-overlay">
-                                <!-- <a href="https://atracker.lcstudio-incubate.co.za/" target="_blank" class="text-sm py-2 px-6 rounded-full transition-colors project-cta-button live-demo-btn">
-                                    <i class="fas fa-external-link-alt mr-1"></i> Live Demo
-                                </a> -->
-                                <a href="https://github.com/luthandodake10111/Service-_Finder_Integration-.git" target="_blank" class="text-sm py-2 px-6 rounded-full transition-colors project-cta-button github-btn">
-                                    <i class="fab fa-github mr-1"></i> GitHub
-                                </a>
-                            </div>
-                        </div>
-                        <div class="p-6 text-left">
-                            <h3 class="text-xl font-bold text-gray-800 mb-2">Service Finder</h3>
-                            <p class="text-gray-600 mb-4">
-                                A location-based service finder that helps users quickly locate nearby essential infrastructures such as hospitals, clinics, and other key facilities using an interactive map.
-                            </p>
-                            <div class="flex flex-wrap items-center mb-4">
-                                <span class="tag-pill">React</span>
-                                <span class="tag-pill">Node.js</span>
-                                <span class="tag-pill">API</span>
-                                <span class="tag-pill">Firebase</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Project Card 3 (Backend)
-                    <div class="project-card-new backend" data-project-title="Microservices API" data-project-description="A scalable backend system with authentication, rate limiting, and data processing capabilities.">
-                        <div class="project-image-container h-48">
-                            <img src="https://placehold.co/600x400/ffc0cb/ffffff?text=Microservices+API" alt="Microservices API Screenshot" class="project-image">
-                            NEW: Button Overlay
-                            <div class="project-overlay">
-                                <a href="https://www.example.com/demo3" target="_blank" class="text-sm py-2 px-6 rounded-full transition-colors project-cta-button live-demo-btn">
-                                    <i class="fas fa-external-link-alt mr-1"></i> Live Demo
-                                </a>
-                                <a href="https://github.com/Sibabalwelingani7/microservices-api" target="_blank" class="text-sm py-2 px-6 rounded-full transition-colors project-cta-button github-btn">
-                                    <i class="fab fa-github mr-1"></i> GitHub
-                                </a>
-                            </div>
-                        </div>
-                             <div class="p-6 text-left">
-                            <h3 class="text-xl font-bold text-gray-800 mb-2">Microservices API</h3>
-                            <p class="text-gray-600 mb-4">
-                                A scalable backend system with authentication, rate limiting, and data processing capabilities.
-                            </p>
-                            <div class="flex flex-wrap items-center mb-4">
-                                <span class="tag-pill">Node.js</span>
-                                <span class="tag-pill">Express</span>
-                                <span class="tag-pill">Redis</span>
-                                <span class="tag-pill">JWT</span>
-                            </div>
-                        </div>
-                    </div> --> 
-                    
-                    <!-- Project Card 4 (Frontend) -->
-                    <div class="project-card-new frontend" data-project-title="Coffee Shop" data-project-description="A café ordering and reservation website that allows customers to pre-order drinks and baked goods and book a table for a seamless dine-in experience.">
-                        <div class="project-image-container h-48">
-                            <img src="https://placehold.co/600x400/ffc0cb/ffffff?text=Coffee+Shop" alt="Coffee Shop Screenshot" class="project-image">
-                            <!-- NEW: Button Overlay -->
-                            <div class="project-overlay">
-                                <a href="brew-blend-booster.vercel.app" target="_blank" class="text-sm py-2 px-6 rounded-full transition-colors project-cta-button live-demo-btn">
-                                    <i class="fas fa-external-link-alt mr-1"></i> Live Demo
-                                </a>
-                                <a href="https://github.com/Sibabalwelingani7/brew-blend-booster.git" target="_blank" class="text-sm py-2 px-6 rounded-full transition-colors project-cta-button github-btn">
-                                    <i class="fab fa-github mr-1"></i> GitHub
-                                </a>
-                            </div>
-                        </div>
-                        <div class="p-6 text-left">
-                            <h3 class="text-xl font-bold text-gray-800 mb-2">Coffee Shop</h3>
-                            <p class="text-gray-600 mb-4">
-                                A café ordering and reservation website that allows customers to pre-order drinks and baked goods and book a table for a seamless dine-in experience.
-                            </p>
-                            <div class="flex flex-wrap items-center mb-4">
-                                <span class="tag-pill">React</span>
-                                <span class="tag-pill">Typescript</span>
-                                <span class="tag-pill">Lovable</span>
-                                <span class="tag-pill">Frontend</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Project Card 5 (Frontend) -->
-                    <div class="project-card-new frontend" data-project-title="HR-System" data-project-description="A web-based HR management system designed to handle employee information, attendance, payroll, and administrative tasks in one streamlined platform.">
-                        <div class="project-image-container h-48">
-                            <img src="https://placehold.co/600x400/ffc0cb/ffffff?text=HR+System" alt="Circuit circuit-central-ecommerce-website Screenshot" class="project-image">
-                            <!-- NEW: Button Overlay -->
-                            <div class="project-overlay">
-                                <a href="hr-system-gamma-smoky.vercel.app" target="_blank" class="text-sm py-2 px-6 rounded-full transition-colors project-cta-button live-demo-btn">
-                                    <i class="fas fa-external-link-alt mr-1"></i> Live Demo
-                                </a>
-                                <a href="https://github.com/Sibabalwelingani7/HR-System.git" target="_blank" class="text-sm py-2 px-6 rounded-full transition-colors project-cta-button github-btn">
-                                    <i class="fab fa-github mr-1"></i> GitHub
-                                </a>
-                            </div>
-                        </div>
-                        <div class="p-6 text-left">
-                            <h3 class="text-xl font-bold text-gray-800 mb-2">HR System</h3>
-                            <p class="text-gray-600 mb-4">
-                                A web-based HR management system designed to handle employee information, attendance, payroll, and administrative tasks in one streamlined platform.
-                            </p>
-                            <div class="flex flex-wrap items-center mb-4">
-                                <span class="tag-pill">HTML/CSS</span>
-                                <span class="tag-pill">JavaScript</span>
-                                <span class="tag-pill">Tailwind</span>
-                                <span class="tag-pill">Responsive</span>
-                            </div>
-                        </div>
-                    </div>
+    <div class="project-card-new fullstack show">
+        <div class="project-header-pink">
+            <img src="img/prise_pulse.png" alt="Price Pulse">
+        </div>
+        <div class="project-body">
+            <h3>Android Data Aggregation App (Price Pulse)</h3>
+            <p>The Price Comparison App is a native Flutter mobile application that uses web scraping to compare product prices across four major South African retailers while emphasizing the legal and ethical implications of data extraction.</p>
+            <div class="tech-stack-text">Python • Flutter • BeautifulSoup • Web Scraping • Mobile</div>
+        </div>
+        <div class="project-footer">
+            <a href="https://drive.google.com/file/d/1zerdh4wWQR11vQinkzBb1QmVv_8jfGii/view?usp=sharing" target="_blank" class="project-link link-demo">
+                <i class="fas fa-external-link-alt"></i> Video Demo
+            </a>
+            <a href="https://github.com/keanan557/Price-Pulse.git" target="_blank" class="project-link link-github">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+        </div>
+    </div>
 
-                    <!-- Project Card 6 (Frontend) -->
-                    <div class="project-card-new frontend" data-project-title="Circuit central ecommerce website" data-project-description="An e-commerce platform that specializes in selling high-quality refurbished laptops at affordable prices.">
-                        <div class="project-image-container h-48">
-                            <img src="https://placehold.co/600x400/ffc0cb/ffffff?text=Circuit+Central" alt="Circuit central-ecommerce-website Screenshot" class="project-image">
-                            <!-- NEW: Button Overlay -->
-                            <div class="project-overlay">
-                                <a href="circuit-central-ecommerce-website.vercel.app" target="_blank" class="text-sm py-2 px-6 rounded-full transition-colors project-cta-button live-demo-btn">
-                                    <i class="fas fa-external-link-alt mr-1"></i> Live Demo
-                                </a>
-                                <a href="https://github.com/Sibabalwelingani7/Circuit-Central-Ecommerce-Website.git" target="_blank" class="text-sm py-2 px-6 rounded-full transition-colors project-cta-button github-btn">
-                                    <i class="fab fa-github mr-1"></i> GitHub
-                                </a>
-                            </div>
-                        </div>
-                        <div class="p-6 text-left">
-                            <h3 class="text-xl font-bold text-gray-800 mb-2">Circuit Central Website</h3>
-                            <p class="text-gray-600 mb-4">
-                                An e-commerce platform that specializes in selling high-quality refurbished laptops at affordable prices.
-                            </p>
-                            <div class="flex flex-wrap items-center mb-4">
-                                <span class="tag-pill">HTML/CSS</span>
-                                <span class="tag-pill">JavaScript</span>
-                                <span class="tag-pill">Tailwind</span>
-                                <span class="tag-pill">Responsive</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Project Card 6 (Backend)
-                    <div class="project-card-new backend" data-project-title="Data Processing Engine" data-project-description="A high-performance system for processing and analyzing large datasets with Python.">
-                        <div class="project-image-container h-48">
-                            <img src="https://placehold.co/600x400/ffc0cb/ffffff?text=Data+Processing+Engine" alt="Data Processing Engine Screenshot" class="project-image">
-                            NEW: Button Overlay
-                            <div class="project-overlay">
-                                <a href="https://www.example.com/demo6" target="_blank" class="text-sm py-2 px-6 rounded-full transition-colors project-cta-button live-demo-btn">
-                                    <i class="fas fa-external-link-alt mr-1"></i> Live Demo
-                                </a>
-                                <a href="https://github.com/Sibabalwelingani7/data-processing-engine" target="_blank" class="text-sm py-2 px-6 rounded-full transition-colors project-cta-button github-btn">
-                                    <i class="fab fa-github mr-1"></i> GitHub
-                                </a>
-                            </div>
-                        </div>
-                             <div class="p-6 text-left">
-                            <h3 class="text-xl font-bold text-gray-800 mb-2">Data Processing Engine</h3>
-                            <p class="text-gray-600 mb-4">
-                                A high-performance system for processing and analyzing large datasets with Python.
-                            </p>
-                            <div class="flex flex-wrap items-center mb-4">
-                                <span class="tag-pill">Python</span>
-                                <span class="tag-pill">Pandas</span>
-                                <span class="tag-pill">Numpy</span>
-                                <span class="tag-pill">Dask</span>
-                            </div>
-                        </div>
-                    </div>
-                </div> --> 
-                
-                <!-- <div class="mt-12">
-                    <button class="project-cta-button live-demo-btn rounded-full px-8 py-3 font-semibold shadow-md">
-                        View More Projects
-                    </button>
-                </div> -->
-            </div>
-        </section>
+    <div class="project-card-new frontend show">
+        <div class="project-header-pink">
+            <img src="img/laptop_sale.png" alt="circuit central">
+        </div>
+        <div class="project-body">
+            <h3>E-commerce Platform / Online Marketing (Circuit Central)</h3>
+            <p>The Circuit Central E-commerce Platform is a dynamic online marketplace specializing in the circular tech economy by allowing users to securely browse and purchase refurbished laptops, as well as trade in or sell their pre-owned devices.</p>
+            <div class="tech-stack-text">HTML • CSS • JavaScript • Tailwind</div>
+        </div>
+        <div class="project-footer">
+            <a href="https://circuit-central-ecommerce-website.vercel.app/" target="_blank" class="project-link link-demo">
+                <i class="fas fa-external-link-alt"></i> Live Demo
+            </a>
+            <a href="https://github.com/Sibabalwelingani7/Circuit-Central-Ecommerce-Website.git" target="_blank" class="project-link link-github">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+        </div>
+    </div>
 
-        <!-- Testimonials Section -->
+    <div class="project-card-new fullstack show">
+        <div class="project-header-pink">
+            <img src="img/service_finder.png" alt="service finder">
+        </div>
+        <div class="project-body">
+            <h3>Location-Based Community Service Platform (Service Finder)</h3>
+            <p>The Leaflet Maps API Service Finder is an interactive web application that enables users to locate essential public services and securely suggest new service locations via a community-driven database.</p>
+            <div class="tech-stack-text">React.js • Leaflet API • Firebase • Node.js</div>
+        </div>
+        <div class="project-footer">
+            <a href="https://drive.google.com/file/d/1GpxXT_SDjJCWxq71OsLmwetgt1heYdJ2/view?usp=sharing" target="_blank" class="project-link link-demo">
+                <i class="fas fa-external-link-alt"></i> Video Demo
+            </a>
+            <a href="https://github.com/luthandodake10111/Service-_Finder_Integration-.git" target="_blank" class="project-link link-github">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+        </div>
+    </div>
+
+    <div class="project-card-new frontend show">
+        <div class="project-header-pink">
+            <img src="img/modern-tech-hr.png" alt="moderntech solutions">
+        </div>
+        <div class="project-body">
+            <h3>Human Resource Management System (MordernTech Solutions)</h3>
+            <p>The Human Resource Management System is a streamlined administrative platform featuring secure authentication, employee tracking, leave management, and automated payslip generation.</p>
+            <div class="tech-stack-text">HTML • CSS • JavaScript • Tailwind</div>
+        </div>
+        <div class="project-footer">
+            <a href="https://hr-system-modern-tech-zqyt.vercel.app/" target="_blank" class="project-link link-demo">
+                <i class="fas fa-external-link-alt"></i> Live Demo
+            </a>
+            <a href="https://github.com/Sibabalwelingani7/HR-System_ModernTech.git" target="_blank" class="project-link link-github">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+        </div>
+    </div>
+    
+
+    
+
+    <div class="project-card-new fullstack show">
+        <div class="project-header-pink">
+             <img src="img/attendance.png" alt="attendance tracker">
+        </div>
+        <div class="project-body">
+            <h3>Digital Attendance Tracking System (Iliso)</h3>
+            <p>A cost-effective, real-time solution designed to replace error-prone manual logs with a secure, integrated platform that provides instant visibility of onsite staff via a live dashboard.</p>
+            <div class="tech-stack-text">Vanilla.js • HTML • CSS • PHP • MySQL</div>
+        </div>
+        <div class="project-footer">
+            <a href="https://atracker.lcstudio-incubate.co.za/" target="_blank" class="project-link link-demo">
+                <i class="fas fa-external-link-alt"></i> Live Demo
+            </a>
+            <a href="https://github.com/mikaeel203/xneelo-iliso" target="_blank" class="project-link link-github">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+        </div>
+    </div>
+
+    
+    <div class="project-card-new frontend show">
+        <div class="project-header-pink">
+            <img src="img/brewcraft_cafe.png" alt="cafe shop">
+        </div>
+        <div class="project-body">
+            <h3>Cafe Dine-in Pre-ordering Platform (Brewcraft)</h3>
+            <p>The Brewcraft Cafe Dine-in Pre-ordering Platform is an intuitive web application that allows customers to pre-order and pay for meals before arrival, reducing wait times and streamlining cafe order management.</p>
+            <div class="tech-stack-text"> • React • TypeScript • Lovable </div>
+        </div>
+        <div class="project-footer">
+            <a href="https://brew-blend-booster.vercel.app/" target="_blank" class="project-link link-demo">
+                <i class="fas fa-external-link-alt"></i> Live Demo
+            </a>
+            <a href="https://github.com/Sibabalwelingani7/brew-blend-booster.git" target="_blank" class="project-link link-github">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+        </div>
+    </div>
+
+</div>
+
+            
+
+        </div>
+    </div>
+</section>
+
         <section id="testimonials" class="py-20 bg-gray-50">
-            <div class="max-w-4xl mx-auto text-center scroll-fade-in">
-                <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-12">What People Say</h2>
-                <div class="relative slider-container">
-                    <div class="slider-track" id="testimonial-track">
-                        <!-- Testimonial 1 -->
-                        <div class="testimonial-slide">
-                            <div class="testimonial-card bg-white p-8 rounded-xl shadow-xl border border-pink-200 flex flex-col items-center max-w-xl">
-                                <i class="fas fa-quote-left text-4xl text-pink-300 mb-4"></i>
-                                <p class="text-gray-600 text-lg italic mb-4">
-                                    "Sibabalwe is a highly skilled and creative developer who works hard and is always focused on the task at hand."
-                                </p>
-                                <img src="https://placehold.co/60x60/ffc0cb/ffffff?text=KO" alt="Keanan Oliver" class="w-12 h-12 rounded-full mb-2">
-                                <p class="font-bold text-gray-800">- Keanan Oliver</p>
-                                <p class="text-sm text-gray-500">Software developer</p>
-                            </div>
-                        </div>
-                        <!-- Testimonial 2 -->
-                        <div class="testimonial-slide">
-                            <div class="testimonial-card bg-white p-8 rounded-xl shadow-xl border border-pink-200 flex flex-col items-center max-w-xl">
-                                <i class="fas fa-quote-left text-4xl text-pink-300 mb-4"></i>
-                                <p class="text-gray-600 text-lg italic mb-4">
-                                    "She has a great eye for design and user experience. The interfaces she builds are intuitive, responsive, and user friendly. She also communicates clearly and always makes sure the final product looks polished and professional."
-                                </p>
-                                <img src="https://placehold.co/60x60/ffc0cb/ffffff?text=BSN" alt="Bukho Sean Ntlabathi" class="w-12 h-12 rounded-full mb-2">
-                                <p class="font-bold text-gray-800">- Bukho Sean Ntlabathi</p>
-                                <p class="text-sm text-gray-500">UX designer & Frontend</p>
-                            </div>
-                        </div>
-                        <!-- Testimonial 3 -->
-                        <div class="testimonial-slide">
-                            <div class="testimonial-card bg-white p-8 rounded-xl shadow-xl border border-pink-200 flex flex-col items-center max-w-xl">
-                                <i class="fas fa-quote-left text-4xl text-pink-300 mb-4"></i>
-                                <p class="text-gray-600 text-lg italic mb-4">
-                                    "Working with her has been an absolute pleasure. She brings strong problem-solving skills, writes clean and maintainable code, and isn’t afraid to take initiative. She consistently delivers features on time and collaborates effectively across the entire development stack."
-                                </p>
-                                <img src="https://placehold.co/60x60/ffc0cb/ffffff?text=YK" alt="Yandisa Khumalo" class="w-12 h-12 rounded-full mb-2">
-                                <p class="font-bold text-gray-800">- Yandisa Khumalo</p>
-                                <p class="text-sm text-gray-500">Full-Stack Developer</p>
-                            </div>
-                        </div>
-                        <!-- Testimonial 4 -->
-                        <div class="testimonial-slide">
-                            <div class="testimonial-card bg-white p-8 rounded-xl shadow-xl border border-pink-200 flex flex-col items-center max-w-xl">
-                                <i class="fas fa-quote-left text-4xl text-pink-300 mb-4"></i>
-                                <p class="text-gray-600 text-lg italic mb-4">
-                                    "She understands how to structure data, optimize queries, and ensure the system performs smoothly. I appreciate how she documents her work well and writes reliable, secure, and scalable code that integrates easily with other components."
-                                </p>
-                                <img src="https://placehold.co/60x60/ffc0cb/ffffff?text=UM" alt="Usisipho Mxinwa" class="w-12 h-12 rounded-full mb-2">
-                                <p class="font-bold text-gray-800">- Usisipho Mxinwa</p>
-                                <p class="text-sm text-gray-500">UX designer & Frontend</p>
-                            </div>
+    <div class="max-w-4xl mx-auto text-center scroll-fade-in">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-12">What People Say</h2>
+        
+        <div class="relative max-w-xl mx-auto px-2">
+            
+            <div class="slider-container overflow-hidden rounded-xl">
+                <div class="slider-track" id="testimonial-track">
+                    
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card bg-white p-8 rounded-xl shadow-xl border border-pink-200 flex flex-col items-center max-w-xl">
+                            <i class="fas fa-quote-left text-4xl text-pink-300 mb-4"></i>
+                            <p class="text-gray-600 text-lg italic mb-4">
+                                "Sibabalwe is a highly skilled and creative developer who works hard and is always focused on the task at hand.
+                                <br><br>
+                                She consistently bridges the gap between complex technical requirements and elegant user experiences. Her ability to remain composed under pressure, combined with her proactive approach to learning new frameworks, makes her a standout asset to any development team."
+                            </p>
+                            <img src="https://placehold.co/60x60/ffc0cb/ffffff?text=KO" alt="Keanan Oliver" class="w-12 h-12 rounded-full mb-2">
+                            <p class="font-bold text-gray-800">- Keanan Oliver</p>
+                            <p class="text-sm text-gray-500">Web Application Developer</p>
                         </div>
                     </div>
                     
-                    <!-- Slider Navigation Arrows -->
-                    <button class="slider-button prev" id="prev-button">
-                        <i class="fas fa-chevron-left text-gray-600"></i>
-                    </button>
-                    <button class="slider-button next" id="next-button">
-                        <i class="fas fa-chevron-right text-gray-600"></i>
-                    </button>
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card bg-white p-8 rounded-xl shadow-xl border border-pink-200 flex flex-col items-center max-w-xl">
+                            <i class="fas fa-quote-left text-4xl text-pink-300 mb-4"></i>
+                            <p class="text-gray-600 text-lg italic mb-4">
+                                "Sibabalwe is a highly skilled and creative developer who works hard and is always focused on the task at hand. She has a great eye for design and user experience; the interfaces she builds are intuitive, responsive, and user-friendly. Beyond her technical ability, she communicates clearly and always makes sure the final product looks polished and professional. Her positive energy and collaborative spirit make her a pleasure to work with, as she consistently goes above and beyond to ensure every detail is perfect."
+                            </p>
+                            <img src="https://placehold.co/60x60/ffc0cb/ffffff?text=BSN" alt="Bukho Sean Ntlabathi" class="w-12 h-12 rounded-full mb-2">
+                            <p class="font-bold text-gray-800">- Bukho Sean Ntlabathi</p>
+                            <p class="text-sm text-gray-500">UX designer & Frontend Developer</p>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card bg-white p-8 rounded-xl shadow-xl border border-pink-200 flex flex-col items-center max-w-xl text-center">
+                            <i class="fas fa-quote-left text-4xl text-pink-300 mb-4"></i>
+                            <p class="text-gray-600 text-lg italic mb-6">
+                                "Working with her has been an absolute pleasure. She brings strong problem-solving skills, writes clean and maintainable code, and isn’t afraid to take initiative. She consistently delivers features on time and collaborates effectively across the entire development stack. She is a reliable teammate who brings both technical excellence and a thoughtful, user-centered perspective to every sprint."
+                            </p>
+                            <div class="flex flex-col items-center">
+                                <img src="https://placehold.co/60x60/ffc0cb/ffffff?text=YSK" alt="Yandisa Siyanda Khumalo" class="w-16 h-16 rounded-full mb-3 shadow-sm border-2 border-pink-100">
+                                <p class="font-bold text-gray-800 text-xl">- Yandisa Siyanda Khumalo</p>
+                                <p class="text-sm text-gray-500">Frontend Developer</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card bg-white p-8 rounded-xl shadow-xl border border-pink-200 flex flex-col items-center max-w-xl">
+                            <i class="fas fa-quote-left text-4xl text-pink-300 mb-4"></i>
+                            <p class="text-gray-600 text-lg italic mb-4 text-center">
+                                "Sibabalwe Lingani has proven herself to be a dedicated and highly capable graduate of Life Choices Academy. Throughout her training at the Academy, she consistently displayed professionalism, reliability, and a strong commitment to personal and professional growth."
+                            </p>
+                            <a href="https://drive.google.com/file/d/1_7zU_96JYkY5FxD6dibsk5aHIYusTKnf/view?usp=sharing" 
+                               target="_blank" 
+                               class="mb-6 px-4 py-2 text-sm font-medium text-pink-500 border border-pink-200 rounded-full hover:bg-pink-50 hover:text-pink-600 transition-colors duration-300">
+                               Read Full Testimony <i class="fas fa-external-link-alt ml-1 text-xs"></i>
+                            </a>
+                            <img src="https://placehold.co/60x60/ffc0cb/ffffff?text=VN" alt="Vuyo Ntlangu" class="w-12 h-12 rounded-full mb-2">
+                            <p class="font-bold text-gray-800">- Vuyo Ntlangu</p>
+                            <p class="text-sm text-gray-500 text-center">Business Development Manager / Head of Partnerships & New Business</p>
+                        </div>
+                    </div>
                 </div>
-                <!-- Slider Dots -->
-                <div class="slider-dots" id="slider-dots"></div>
             </div>
-        </section>
+            
+            <button class="absolute left-2 top-1/2 transform -translate-y-1/2 z-50 w-8 h-8 rounded-full bg-white/90 shadow-md border border-pink-100 flex items-center justify-center hover:bg-pink-50 transition-all duration-200 cursor-pointer" id="prev-button" style="display: flex !important;">
+                <i class="fas fa-chevron-left text-pink-400 text-sm"></i>
+            </button>
+            <button class="absolute right-2 top-1/2 transform -translate-y-1/2 z-50 w-8 h-8 rounded-full bg-white/90 shadow-md border border-pink-100 flex items-center justify-center hover:bg-pink-50 transition-all duration-200 cursor-pointer" id="next-button" style="display: flex !important;">
+                <i class="fas fa-chevron-right text-pink-400 text-sm"></i>
+            </button>
+            
+        </div>
+        
+        <div class="slider-dots mt-8" id="slider-dots"></div>
+    </div>
+</section>
 
          <!-- Contact Section -->
         <section id="contact" class="py-20 bg-pink-50">
@@ -1125,7 +1081,7 @@
         const slides = document.querySelectorAll('.testimonial-slide');
         const slideCount = slides.length;
         let currentIndex = 0;
-        const slideInterval = 5000; // 5 seconds
+        const slideInterval = 9000; // 5 seconds
         let autoSlide;
 
         function updateSlider() {
